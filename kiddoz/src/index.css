@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-white font-sans text-ink antialiased; }
+h1, h2, h3 { @apply font-extrabold tracking-tight; }
+
+/* Elle yazılmış görünümlü başlıklar: Fredoka Türkçe karakterleri (Ş ş Ğ ğ İ ı) tam destekler */
+.font-hand { font-weight: 600; letter-spacing: .01em; font-synthesis: none; }
+.container-page { @apply mx-auto w-full max-w-page px-5 md:px-[30px]; }
+
+/* Yüzen illüstrasyonlar */
+@keyframes kd-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+@keyframes kd-spin { to { transform: rotate(360deg); } }
+@keyframes kd-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+  100% { box-shadow: 0 0 0 28px rgba(255,255,255,0); }
+}
+.animate-float { animation: kd-float 5s ease-in-out infinite; }
+.animate-float-slow { animation: kd-float 8s ease-in-out infinite; }
+.animate-spin-slow { animation: kd-spin 22s linear infinite; }
+.animate-pulse-ring { animation: kd-pulse-ring 2s ease-out infinite; }
+
+/* Hero arka plan: çok hafif karalama deseni */
+.doodle-bg {
+  background-color: #FFF6EC;
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(26,21,48,.05) 2px, transparent 3px),
+    radial-gradient(circle at 60px 50px, rgba(247,63,126,.07) 3px, transparent 4px);
+  background-size: 90px 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-float-slow, .animate-spin-slow, .animate-pulse-ring { animation: none; }
+}
